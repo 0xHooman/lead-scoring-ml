@@ -1,0 +1,151 @@
+{
+  "data": {
+    "rows": 20000,
+    "train_rows": 16000,
+    "test_rows": 4000,
+    "split": "time-based (train on earlier leads, test on later)",
+    "test_conversion_rate": 0.2893
+  },
+  "models": {
+    "logistic_regression": {
+      "roc_auc": 0.8198,
+      "pr_auc": 0.6532,
+      "brier": 0.1501,
+      "lift_top10": 2.74,
+      "capture_top20": 0.462,
+      "base_rate": 0.2893
+    },
+    "gradient_boosting": {
+      "roc_auc": 0.8154,
+      "pr_auc": 0.6463,
+      "brier": 0.1518,
+      "lift_top10": 2.7,
+      "capture_top20": 0.456,
+      "base_rate": 0.2893
+    },
+    "gradient_boosting_calibrated": {
+      "roc_auc": 0.8168,
+      "pr_auc": 0.6419,
+      "brier": 0.1515,
+      "lift_top10": 2.65,
+      "capture_top20": 0.46,
+      "base_rate": 0.2893
+    }
+  },
+  "chosen": "logistic_regression",
+  "calibration_deciles": [
+    {
+      "predicted": 0.008,
+      "actual": 0.01,
+      "n": 400
+    },
+    {
+      "predicted": 0.033,
+      "actual": 0.037,
+      "n": 400
+    },
+    {
+      "predicted": 0.076,
+      "actual": 0.077,
+      "n": 400
+    },
+    {
+      "predicted": 0.129,
+      "actual": 0.142,
+      "n": 400
+    },
+    {
+      "predicted": 0.192,
+      "actual": 0.217,
+      "n": 400
+    },
+    {
+      "predicted": 0.266,
+      "actual": 0.292,
+      "n": 400
+    },
+    {
+      "predicted": 0.347,
+      "actual": 0.362,
+      "n": 400
+    },
+    {
+      "predicted": 0.443,
+      "actual": 0.415,
+      "n": 400
+    },
+    {
+      "predicted": 0.568,
+      "actual": 0.545,
+      "n": 400
+    },
+    {
+      "predicted": 0.756,
+      "actual": 0.792,
+      "n": 400
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "first_response_min",
+      "auc_drop": 0.0994
+    },
+    {
+      "feature": "asked_price",
+      "auc_drop": 0.0405
+    },
+    {
+      "feature": "source",
+      "auc_drop": 0.034
+    },
+    {
+      "feature": "msgs_in",
+      "auc_drop": 0.0285
+    },
+    {
+      "feature": "followups",
+      "auc_drop": 0.0186
+    },
+    {
+      "feature": "demo_viewed",
+      "auc_drop": 0.0105
+    },
+    {
+      "feature": "sent_voice_note",
+      "auc_drop": 0.0103
+    },
+    {
+      "feature": "service",
+      "auc_drop": 0.002
+    },
+    {
+      "feature": "city_tier",
+      "auc_drop": 0.0017
+    },
+    {
+      "feature": "sent_image",
+      "auc_drop": 0.0002
+    },
+    {
+      "feature": "msgs_out",
+      "auc_drop": 0.0
+    },
+    {
+      "feature": "hour",
+      "auc_drop": -0.0001
+    },
+    {
+      "feature": "weekday",
+      "auc_drop": -0.0003
+    }
+  ],
+  "leakage_trap_if_stage_used": {
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "brier": 0.0,
+    "lift_top10": 3.46,
+    "capture_top20": 0.691,
+    "base_rate": 0.2893
+  },
+  "seconds": 8.9
+}

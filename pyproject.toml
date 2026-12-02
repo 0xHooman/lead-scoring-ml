@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leadscore"
+version = "1.0.0"
+description = "Lead conversion scoring: calibrated gradient boosting, leakage-safe time split, reason codes, FastAPI."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26,<2.3",
+  "pandas>=2.1",
+  "scikit-learn>=1.4,<1.7",
+  "joblib>=1.3",
+  "fastapi>=0.110",
+  "pydantic>=2.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
