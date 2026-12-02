@@ -40,7 +40,10 @@ def reason_codes(model, lead: pd.DataFrame, reference: pd.DataFrame, top: int = 
     typical = {}
     for col in FEATURES:
         s = reference[col]
-        typical[col] = s.mode().iloc[0] if s.dtype == object or s.dtype == bool else s.median()
+        # Numbers get the median; text and yes/no flags get the most common value.
+        # Checked by kind, not by `dtype == object`, which changes across pandas versions.
+        numeric = pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s)
+        typical[col] = s.median() if numeric else s.mode().iloc[0]
 
     out = []
     for col in FEATURES:
